@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Ease-out cubic
             const eased = 1 - Math.pow(1 - progress, 3);
             const current = Math.floor(eased * target);
-            el.textContent = current + (progress >= 1 ? suffix : '');
+            el.textContent = current.toLocaleString('en-US') + (progress >= 1 ? suffix : '');
             if (progress < 1) {
                 requestAnimationFrame(update);
             }
@@ -174,6 +174,74 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Project Modals Logic ---
     const projectData = {
+        '11': {
+            title: 'Petrolife – Fuel Services Management Platform',
+            content: `
+                <ul>
+                    <li>Multi-role platform connecting companies (drivers, cars, branches, wallets), fuel service providers (stations, fuel delivery, car wash, store), and a Petrolife admin, with Person, Driver, and Worker mobile apps.</li>
+                    <li>End-to-end UI automation with Selenium WebDriver, Java, TestNG, POM, and ExtentReports (migrated from Cypress), covering users, permissions, wallets, orders, and stations.</li>
+                    <li>Postman/Newman API suite testing 100% of backend endpoints with positive, negative, authorization, edge-case, and security cases.</li>
+                    <li>OWASP API Top 10 security testing (injection, XSS, broken access control), RBAC, cross-tenant isolation, and financial concurrency tests on wallets and orders.</li>
+                    <li>Identified 50+ Critical defects before production.</li>
+                </ul>
+            `
+        },
+        '12': {
+            title: 'PentaFlow – HR &amp; Workforce Management SaaS',
+            content: `
+                <ul>
+                    <li>HR SaaS product customized per client: attendance, leave requests and balances, payroll, internal email, chat, notifications, and ClickUp-style task boards.</li>
+                    <li>Automated the full web system with Selenium WebDriver, Java, TestNG, and POM, including leave requests with balance deduction and task creation and assignment.</li>
+                    <li>Validated role-based permissions (e.g., Project Managers create and assign tasks; HR views attendance and payroll) and automated API tests.</li>
+                </ul>
+            `
+        },
+        '13': {
+            title: 'Buy &amp; Go – Installment (BNPL) Mobile App',
+            content: `
+                <ul>
+                    <li>Consumer-finance app in Egypt enabling customers to buy products such as iPhones and electronics in installments using only a national ID, through partner merchants and branches.</li>
+                    <li>Full functional coverage on Android and iOS, from onboarding, OTP, and E-KYC to credit limits, loan applications, amortization schedules, and repayments.</li>
+                    <li>Owned end-to-end regression before every release.</li>
+                </ul>
+            `
+        },
+        '14': {
+            title: 'FTS – Travel &amp; Tourism Booking Platform',
+            content: `
+                <ul>
+                    <li>Automated booking flows for trips, cruises, and special offers, covering search, availability, reservation, and booking confirmation.</li>
+                    <li>Load-tested booking and search flows with Apache JMeter to determine the maximum number of concurrent users the website can handle, analyzing response times, throughput, and error rates.</li>
+                </ul>
+            `
+        },
+        '15': {
+            title: 'HighHigh – Creator &amp; Social Platform',
+            content: `
+                <ul>
+                    <li>Cross-platform (Android &amp; iOS) social app for creators and marketing, with stories, reels, live streaming, and real-time chat.</li>
+                    <li>Tested live streaming, real-time messaging, media upload, and feed behavior across devices and network conditions.</li>
+                </ul>
+            `
+        },
+        '16': {
+            title: 'Rescounts – Restaurant Ordering &amp; Booking',
+            content: `
+                <ul>
+                    <li>Cross-platform (Android &amp; iOS) app for restaurant ordering, table booking, and preorders.</li>
+                    <li>Tested Stripe payment flows, booking and preorder scenarios, and Google Maps location features.</li>
+                </ul>
+            `
+        },
+        '17': {
+            title: 'Sovio – Premium E-commerce App',
+            content: `
+                <ul>
+                    <li>Cross-platform (Android &amp; iOS) high-end e-commerce app with live stock updates.</li>
+                    <li>Tested product browsing, cart, Stripe checkout, payment edge cases, and real-time stock updates.</li>
+                </ul>
+            `
+        },
         '1': {
             title: 'Web E-Commerce Platforms',
             content: `
@@ -184,39 +252,19 @@ document.addEventListener('DOMContentLoaded', () => {
                     <li>Responsive design testing across desktop and tablet viewpoints.</li>
                     <li>Regression testing for payment gateway integrations.</li>
                 </ul>
-                <p class="project-note" style="margin-top: 20px; font-style: italic; font-size: 0.9rem; color: var(--text-secondary);">
-                    Detailed test cases and reports are available upon request.
-                </p>
             `
         },
         '2': {
-            title: 'Android Mobile Applications',
+            title: 'Android &amp; iOS Applications',
             content: `
                 <ul>
                     <li>Extensive testing on diverse Android device ecosystems (Samsung, Pixel, Xiaomi).</li>
                     <li>Validation of app performance, battery consumption, and resource usage.</li>
                     <li>Testing of native features like push notifications, GPS, and camera integration.</li>
-                    <li>UI/UX validation based on Material Design guidelines.</li>
+                    <li>UI/UX validation against Material Design and Apple Human Interface Guidelines.</li>
+                    <li>Platform-specific testing on iPhone and iPad models.</li>
                     <li>Compatibility testing across multiple Android OS versions.</li>
                 </ul>
-                <p class="project-note" style="margin-top: 20px; font-style: italic; font-size: 0.9rem; color: var(--text-secondary);">
-                    Detailed test cases and reports are available upon request.
-                </p>
-            `
-        },
-        '3': {
-            title: 'iOS Mobile Applications',
-            content: `
-                <ul>
-                    <li>Rigorous testing on iPhone and iPad models for platform-specific stability.</li>
-                    <li>Validation of iOS-specific UI components and Human Interface Guidelines.</li>
-                    <li>Testing of app store submission readiness and compliance.</li>
-                    <li>Performance testing under varied network conditions (5G, 4G, Wi-Fi).</li>
-                    <li>User acceptance testing (UAT) for final sign-off.</li>
-                </ul>
-                <p class="project-note" style="margin-top: 20px; font-style: italic; font-size: 0.9rem; color: var(--text-secondary);">
-                    Detailed test cases and reports are available upon request.
-                </p>
             `
         },
         '4': {
@@ -224,14 +272,11 @@ document.addEventListener('DOMContentLoaded', () => {
             content: `
                 <ul>
                     <li>Security and vulnerability testing for sensitive financial data.</li>
-                    <li>Transaction accuracy validation for multiple currencies and payment methods.</li>
-                    <li>Compliance testing for financial regulations and standards.</li>
+                    <li>Transaction and wallet balance accuracy validation across payment methods.</li>
+                    <li>Validation of business rules for installments, credit limits, and repayments.</li>
                     <li>End-to-end testing of refund and dispute management workflows.</li>
                     <li>Load testing for high-traffic transaction periods.</li>
                 </ul>
-                <p class="project-note" style="margin-top: 20px; font-style: italic; font-size: 0.9rem; color: var(--text-secondary);">
-                    Detailed test cases and reports are available upon request.
-                </p>
             `
         },
         '5': {
@@ -241,12 +286,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     <li>Structured API testing using Postman for endpoint validation.</li>
                     <li>Validation of request/response payloads, status codes, and headers.</li>
                     <li>Integrity testing for database interactions and data consistency.</li>
-                    <li>Security testing for authentication and authorization (OAuth2, JWT).</li>
+                    <li>Security testing for authentication and authorization (token-based access, OWASP API Top 10).</li>
                     <li>Performance benchmarking for API response times.</li>
                 </ul>
-                <p class="project-note" style="margin-top: 20px; font-style: italic; font-size: 0.9rem; color: var(--text-secondary);">
-                    Detailed test cases and reports are available upon request.
-                </p>
             `
         },
         '6': {
@@ -259,9 +301,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     <li>Workflow testing for user management and system configuration.</li>
                     <li>Usability testing for internal operations staff.</li>
                 </ul>
-                <p class="project-note" style="margin-top: 20px; font-style: italic; font-size: 0.9rem; color: var(--text-secondary);">
-                    Detailed test cases and reports are available upon request.
-                </p>
             `
         },
         '7': {
@@ -271,18 +310,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <li>Built a scalable automation framework using Selenium WebDriver, Java, TestNG, and Maven.</li>
                     <li>Implemented Page Object Model (POM) for maintainable and reusable test architecture.</li>
                     <li>Automated critical workflows including login, employee management, and validation scenarios.</li>
-                    <li>Improved regression coverage and reduced repetitive manual effort across core modules.</li>
-                </ul>
-            `
-        },
-        '8': {
-            title: 'REST API Testing Project',
-            content: `
-                <ul>
-                    <li>Performed REST API testing with Postman across positive, negative, and edge-case scenarios.</li>
-                    <li>Validated authentication, payloads, status codes, headers, and error handling.</li>
-                    <li>Created structured test collections to ensure repeatable API validation workflows.</li>
-                </ul>
+                                    </ul>
             `
         },
         '9': {
@@ -410,4 +438,4 @@ document.addEventListener('DOMContentLoaded', () => {
         submitBtn.textContent = 'Send Message';
     }
 
-});
+});

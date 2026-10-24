@@ -1186,6 +1186,9 @@ ul {
     border-radius: 6px;
     font-size: 0.8rem;
     font-weight: 700;
+    display: inline-block;
+    white-space: nowrap;
+    margin: 0 4px 6px 0;
 }
 
 .project-note {
@@ -1551,7 +1554,7 @@ ul {
     }
 
     .about-stats {
-        grid-template-columns: repeat(3, 1fr); /* 3 cards in a single row on tablet widths */
+        grid-template-columns: repeat(2, 1fr); /* 2x2 stat cards on tablet widths */
         gap: 16px;
     }
 
@@ -1831,4 +1834,4 @@ ul {
     .cert-card {
         padding: 24px 16px;
     }
-}
+}
