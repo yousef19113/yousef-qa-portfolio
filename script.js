@@ -31,22 +31,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // --- Mobile Menu ---
-    const mobileMenu = document.getElementById('mobile-menu');
-    const navLinks = document.querySelector('.nav-links');
-
-    mobileMenu?.addEventListener('click', () => {
-        navLinks?.classList.toggle('active');
-        mobileMenu.classList.toggle('open');
-    });
-
-    document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks?.classList.remove('active');
-            mobileMenu?.classList.remove('open');
-        });
-    });
-
     // --- Scroll Reveal ---
     const revealElements = document.querySelectorAll('.reveal');
     revealElements.forEach((el, index) => {
