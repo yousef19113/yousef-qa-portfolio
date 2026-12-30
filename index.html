@@ -8,6 +8,7 @@
     <meta name="description"
         content="Portfolio of Yousef Onsy Aziz, Software QA Engineer specializing in manual, API, and automation testing for web and mobile applications using Selenium, Java, TestNG, Postman, Newman, and JMeter.">
     <link rel="icon" type="image/png" href="avatar.png">
+    <link rel="canonical" href="https://yousef-qa-portfolio.vercel.app/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://yousef-qa-portfolio.vercel.app/">
     <meta property="og:title" content="Yousef Onsy Aziz | Software QA Engineer">
@@ -21,6 +22,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Yousef Onsy Aziz",
+        "jobTitle": "Software QA Engineer",
+        "url": "https://yousef-qa-portfolio.vercel.app/",
+        "email": "mailto:yousefonsy184@gmail.com",
+        "sameAs": ["https://www.linkedin.com/in/yousef-onsy-qa/"],
+        "knowsAbout": ["Software Testing", "Test Automation", "API Testing", "Selenium WebDriver", "Performance Testing"]
+    }
+    </script>
 </head>
 
 <body>
@@ -67,10 +80,12 @@
                     <div class="badge-new"><i class="fas fa-shield-alt"></i> Quality Guardian | Software QA Engineer
                     </div>
                     <h1>Yousef Onsy Aziz</h1>
-                    <h2 class="typing">Software QA Engineer | Manual, API &amp; Automation Testing | Web &amp; Mobile</h2>
+                    <h2 class="typing">Software QA Engineer | Manual, API &amp; Automation Testing | Web &amp; Mobile
+                    </h2>
                     <p class="description">
                         Software QA Engineer delivering Manual, API, and Automation Testing for web and mobile
-                        applications. Experienced with Selenium, Cypress, Java, TestNG, Postman, and Newman in Agile/Scrum
+                        applications. Experienced with Selenium, Cypress, Java, TestNG, Postman, and Newman in
+                        Agile/Scrum
                         teams to ship reliable releases and catch critical defects before production.
                     </p>
                     <p class="description"><i class="fas fa-globe"></i> <strong>Open to Remote (preferred) | Willing to
@@ -101,7 +116,6 @@
         <section id="about" class="section-v2">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="sub-title">Introduction</span>
                     <h2 class="title">About Me</h2>
                 </div>
                 <div class="about-grid">
@@ -119,20 +133,20 @@
                         </p>
                     </div>
                     <div class="about-stats reveal">
-                        <div class="stat-card">
+                        <div class="stat-card" data-goto="#experience">
                             <h3 class="stat-number" data-target="2" data-suffix="+">0</h3>
                             <p>Years Experience</p>
                         </div>
-                        <div class="stat-card">
+                        <div class="stat-card" data-goto="#projects">
                             <h3 class="stat-number" data-target="28" data-suffix="+">0</h3>
                             <p>Projects Tested</p>
                         </div>
-                        <div class="stat-card">
-                            <h3 class="stat-number" data-target="1000" data-suffix="+">0</h3>
+                        <div class="stat-card" data-goto="#cat-automation">
+                            <h3 class="stat-number" data-target="2000" data-suffix="+">0</h3>
                             <p>UI Automation Test Cases</p>
                         </div>
-                        <div class="stat-card">
-                            <h3 class="stat-number" data-target="5000" data-suffix="+">0</h3>
+                        <div class="stat-card" data-goto="#cat-api">
+                            <h3 class="stat-number" data-target="10000" data-suffix="+">0</h3>
                             <p>API Automation Test Cases</p>
                         </div>
                     </div>
@@ -144,7 +158,6 @@
         <section id="philosophy" class="section-v2 alt-bg">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="sub-title">Core Principles</span>
                     <h2 class="title"><i class="fas fa-shield-alt icon-accent"></i> Quality Guardian Mindset</h2>
                     <p>My testing philosophy focuses on preventing defects early, building maintainable automation, and
                         ensuring rock-solid release confidence.</p>
@@ -159,13 +172,15 @@
                     <div class="pillar-card reveal">
                         <div class="pillar-icon"><i class="fas fa-robot"></i></div>
                         <h3>Automation-First</h3>
-                        <p>Building maintainable Selenium/Java frameworks (POM architecture) and Postman/Newman API suites
+                        <p>Building maintainable Selenium/Java frameworks (POM architecture) and Postman/Newman API
+                            suites
                             for rapid, high-coverage regression testing.</p>
                     </div>
                     <div class="pillar-card reveal">
                         <div class="pillar-icon"><i class="fas fa-user-check"></i></div>
                         <h3>User-Centric Quality</h3>
-                        <p>Combining exploratory and usability testing to deliver reliable, intuitive end-user experiences
+                        <p>Combining exploratory and usability testing to deliver reliable, intuitive end-user
+                            experiences
                             across Web &amp; Mobile.</p>
                     </div>
                     <div class="pillar-card reveal">
@@ -182,7 +197,6 @@
         <section id="workflow" class="section-v2">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="sub-title">Methodology</span>
                     <h2 class="title">My QA Testing Lifecycle</h2>
                     <p>A structured 5-step process I apply to deliver high-quality, production-ready releases.</p>
                 </div>
@@ -233,12 +247,16 @@
                 <div class="bug-showcase-box reveal">
                     <div class="bug-showcase-content">
                         <div class="bug-badge"><i class="fab fa-jira"></i> QA Deliverables Showcase</div>
-                        <h3>Interactive Jira Bug Report Preview</h3>
-                        <p>Inspect an example of a developer-ready, structured defect report logged according to
-                            industry QA standards.</p>
+                        <h3>Sample QA Deliverables: Bug Reports &amp; Test Cases</h3>
+                        <p>Inspect an example of a developer-ready, structured defect report, or a sample of the
+                            mobile test suites I write.</p>
                     </div>
-                    <button id="open-bug-sample-btn" class="btn btn-primary"><i class="fas fa-bug"></i> Inspect Sample
-                        Bug Report</button>
+                    <div class="showcase-actions">
+                        <button id="open-bug-sample-btn" class="btn btn-primary"><i class="fas fa-bug"></i> Inspect
+                            Sample Bug Report</button>
+                        <button id="open-testcases-sample-btn" class="btn btn-outline"><i class="fas fa-list-check"></i>
+                            View Sample Test Cases</button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -247,7 +265,6 @@
         <section id="experience" class="section-v2 alt-bg">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="sub-title">Professional Journey</span>
                     <h2 class="title">Work Experience</h2>
                 </div>
                 <div class="timeline-v2">
@@ -257,11 +274,18 @@
                             <h3>QA Engineer</h3>
                             <span class="company">Petrolife</span>
                             <ul class="task-list">
-                                <li>Engineered an end-to-end UI automation framework with Selenium WebDriver, Java, TestNG, Maven, POM, and ExtentReports, migrating the suite from Cypress.</li>
-                                <li>Developed a Postman/Newman API suite testing 100% of backend endpoints with positive, negative, authorization, edge-case, and security cases, kept current with every API change.</li>
-                                <li>Identified 50+ Critical defects, including security and privilege escalation issues, and verified fixes through structured retest cycles before production.</li>
-                                <li>Leveraged the OWASP API Top 10 to uncover injection, XSS, and broken access control issues, and ran financial concurrency tests on wallet and order flows.</li>
-                                <li>Engaged across the full lifecycle, from requirements analysis to production release, validating web dashboards and Android &amp; iOS apps and managing defects in JIRA.</li>
+                                <li>Engineered an end-to-end UI automation framework with Selenium WebDriver, Java,
+                                    TestNG, Maven, POM, and ExtentReports, migrating the suite from Cypress.</li>
+                                <li>Developed a Postman/Newman API suite testing 100% of backend endpoints with
+                                    positive, negative, authorization, edge-case, and security cases, kept current with
+                                    every API change.</li>
+                                <li>Identified 50+ Critical defects, including security and privilege escalation issues,
+                                    and verified fixes through structured retest cycles before production.</li>
+                                <li>Leveraged the OWASP API Top 10 to uncover injection, XSS, and broken access control
+                                    issues, and ran financial concurrency tests on wallet and order flows.</li>
+                                <li>Engaged across the full lifecycle, from requirements analysis to production release,
+                                    validating web dashboards and Android &amp; iOS apps and managing defects in JIRA.
+                                </li>
                             </ul>
                         </div>
                     </div>
@@ -272,10 +296,14 @@
                             <h3>QA Engineer</h3>
                             <span class="company">Pentavalue</span>
                             <ul class="task-list">
-                                <li>Designed and implemented a Selenium WebDriver, Java, TestNG, and POM automation framework for the company’s HR SaaS product, and automated API tests.</li>
-                                <li>Caught 38 Critical defects before production releases under tight delivery deadlines, preventing them from reaching client companies.</li>
-                                <li>Tested web and mobile (Android &amp; iOS) products, verifying client-specific customizations and role-based permissions before each delivery.</li>
-                                <li>Authored test plans and test cases, and managed the defect lifecycle in Jira within Agile/Scrum sprints.</li>
+                                <li>Designed and implemented a Selenium WebDriver, Java, TestNG, and POM automation
+                                    framework for the company’s HR SaaS product, and automated API tests.</li>
+                                <li>Caught 38 Critical defects before production releases under tight delivery
+                                    deadlines, preventing them from reaching client companies.</li>
+                                <li>Tested web and mobile (Android &amp; iOS) products, verifying client-specific
+                                    customizations and role-based permissions before each delivery.</li>
+                                <li>Authored test plans and test cases, and managed the defect lifecycle in Jira within
+                                    Agile/Scrum sprints.</li>
                             </ul>
                         </div>
                     </div>
@@ -286,9 +314,12 @@
                             <h3>Manual QA Engineer (Part-Time, Remote)</h3>
                             <span class="company">Informatiqe Education</span>
                             <ul class="task-list">
-                                <li>Owned end-to-end and manual testing of university student and academic web systems.</li>
-                                <li>Executed Functional, Regression, and Usability Testing and documented defects with clear reproduction steps.</li>
-                                <li>Collaborated remotely with developers and stakeholders to maintain product quality and stability.</li>
+                                <li>Owned end-to-end and manual testing of university student and academic web systems.
+                                </li>
+                                <li>Executed Functional, Regression, and Usability Testing and documented defects with
+                                    clear reproduction steps.</li>
+                                <li>Collaborated remotely with developers and stakeholders to maintain product quality
+                                    and stability.</li>
                             </ul>
                         </div>
                     </div>
@@ -299,9 +330,12 @@
                             <h3>QA Engineer (Freelance)</h3>
                             <span class="company">Upwork</span>
                             <ul class="task-list">
-                                <li>Manually tested e-commerce web applications for international clients, covering product browsing, search, cart, checkout, and user account flows.</li>
-                                <li>Validated APIs manually with Postman, checking request/response payloads, status codes, and error handling.</li>
-                                <li>Applied Functional, Exploratory, Sanity, and Regression Testing against client acceptance criteria.</li>
+                                <li>Manually tested e-commerce web applications for international clients, covering
+                                    product browsing, search, cart, checkout, and user account flows.</li>
+                                <li>Validated APIs manually with Postman, checking request/response payloads, status
+                                    codes, and error handling.</li>
+                                <li>Applied Functional, Exploratory, Sanity, and Regression Testing against client
+                                    acceptance criteria.</li>
                             </ul>
                         </div>
                     </div>
@@ -312,8 +346,10 @@
                             <h3>IT Engineer</h3>
                             <span class="company">PBS, Cairo</span>
                             <ul class="task-list">
-                                <li>Troubleshot hardware, software, and network issues in a multi-user environment, using root cause analysis to fix problems at the source and prevent recurrence.</li>
-                                <li>Documented issues, steps to reproduce, and resolutions, building an analytical, detail-oriented mindset carried into QA.</li>
+                                <li>Troubleshot hardware, software, and network issues in a multi-user environment,
+                                    using root cause analysis to fix problems at the source and prevent recurrence.</li>
+                                <li>Documented issues, steps to reproduce, and resolutions, building an analytical,
+                                    detail-oriented mindset carried into QA.</li>
                             </ul>
                         </div>
                     </div>
@@ -325,7 +361,6 @@
         <section id="skills" class="section-v2">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="sub-title">Expertise</span>
                     <h2 class="title">Technical Skills</h2>
                 </div>
                 <div class="skills-wrapper">
@@ -343,9 +378,10 @@
                             <button class="skill-pill">Mobile Testing (Android &amp; iOS)</button>
                             <button class="skill-pill">Test Case Design</button>
                             <button class="skill-pill">Defect Tracking</button>
+                            <button class="skill-pill">AI Feature Testing (Chat &amp; Voice)</button>
                         </div>
                     </div>
-                    <div class="skill-category reveal">
+                    <div class="skill-category reveal" id="cat-automation">
                         <div class="cat-header"><i class="fas fa-robot"></i> Automation</div>
                         <div class="skill-pills">
                             <button class="skill-pill">Selenium WebDriver</button>
@@ -357,7 +393,7 @@
                             <button class="skill-pill">Cypress</button>
                         </div>
                     </div>
-                    <div class="skill-category reveal">
+                    <div class="skill-category reveal" id="cat-api">
                         <div class="cat-header"><i class="fas fa-server"></i> API &amp; Security</div>
                         <div class="skill-pills">
                             <button class="skill-pill">Postman</button>
@@ -410,8 +446,8 @@
         <section id="education" class="section-v2 alt-bg">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="sub-title">Academic &amp; Training</span>
                     <h2 class="title">Education &amp; Certifications</h2>
+                    <p>Click a certification for what it covers.</p>
                 </div>
                 <div class="edu-cert-grid">
                     <div class="edu-card reveal">
@@ -429,13 +465,22 @@
                     <div class="cert-card reveal">
                         <div class="cert-header"><i class="fas fa-certificate"></i> Certifications</div>
                         <ul class="cert-list">
-                            <li class="cert-item"><button class="cert-btn"><strong>DEPI (Digital Egypt Pioneers Initiative)</strong> – Software Testing Track (Completed)</button></li>
-                            <li class="cert-item"><button class="cert-btn"><strong>DEPI</strong> – Java Programming Fundamentals</button></li>
-                            <li class="cert-item"><button class="cert-btn"><strong>ISTQB Foundation Level</strong> (2025)</button></li>
-                            <li class="cert-item"><button class="cert-btn"><strong>Automation Testing with Selenium WebDriver &amp; Java</strong> – Udemy (Moataz Nabil)</button></li>
-                            <li class="cert-item"><button class="cert-btn"><strong>Software Testing</strong> – Udemy (Tarek Roshdy)</button></li>
-                            <li class="cert-item"><button class="cert-btn"><strong>Manual Software Testing Fundamentals</strong> – Mahara-Tech</button></li>
-                            <li class="cert-item"><button class="cert-btn"><strong>Database Fundamentals</strong> – Mahara-Tech</button></li>
+                            <li class="cert-item"><button class="cert-btn" data-cert="depi-testing"><strong>DEPI
+                                        (Digital Egypt Pioneers Initiative)</strong> – Software Testing Track
+                                    (Completed)</button></li>
+                            <li class="cert-item"><button class="cert-btn" data-cert="depi-java"><strong>DEPI</strong> –
+                                    Java Programming Fundamentals</button></li>
+                            <li class="cert-item"><button class="cert-btn" data-cert="istqb"><strong>ISTQB Foundation
+                                        Level</strong> (2025)</button></li>
+                            <li class="cert-item"><button class="cert-btn" data-cert="selenium-udemy"><strong>Automation
+                                        Testing with Selenium WebDriver &amp; Java</strong> – Udemy (Moataz
+                                    Nabil)</button></li>
+                            <li class="cert-item"><button class="cert-btn" data-cert="testing-udemy"><strong>Software
+                                        Testing</strong> – Udemy (Tarek Roshdy)</button></li>
+                            <li class="cert-item"><button class="cert-btn" data-cert="manual-testing"><strong>Manual
+                                        Software Testing Fundamentals</strong> – Mahara-Tech</button></li>
+                            <li class="cert-item"><button class="cert-btn" data-cert="database"><strong>Database
+                                        Fundamentals</strong> – Mahara-Tech</button></li>
                         </ul>
                     </div>
                 </div>
@@ -446,12 +491,24 @@
         <section id="projects" class="section-v2">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="sub-title">Portfolio</span>
                     <h2 class="title">Projects</h2>
                     <p>Production, freelance, and training projects across web, mobile, API, and performance testing.
                         Click any card for details.</p>
                 </div>
                 <div class="projects-grid-v2">
+                    <!-- Current: AI Agent Testing -->
+                    <div class="project-card-v2 reveal" data-project="18">
+                        <div class="project-overlay">
+                            <i class="fas fa-wave-square"></i>
+                        </div>
+                        <div class="project-content-v2">
+                            <h3>AI Agent Testing (Chat &amp; Voice)</h3>
+                            <p>QA for a bilingual (Arabic/English) AI assistant on a services platform: text chat, photo/document understanding, and real-time voice calls.</p>
+                            <span class="tag">AI/LLM QA</span>
+                            <span class="tag">API</span>
+                        </div>
+                    </div>
+
                     <!-- Production: Petrolife -->
                     <div class="project-card-v2 reveal" data-project="11">
                         <div class="project-overlay">
@@ -459,7 +516,8 @@
                         </div>
                         <div class="project-content-v2">
                             <h3>Petrolife – Fuel Services Management Platform</h3>
-                            <p>Multi-role fuel services platform with web dashboards and 3 mobile apps, covered by Selenium UI automation and full API automation.</p>
+                            <p>Multi-role fuel services platform with web dashboards and 3 mobile apps, covered by
+                                Selenium UI automation and full API automation.</p>
                             <span class="tag">Production</span>
                             <span class="tag">Web + Mobile</span>
                             <span class="tag">Automation</span>
@@ -473,7 +531,8 @@
                         </div>
                         <div class="project-content-v2">
                             <h3>PentaFlow – HR &amp; Workforce Management SaaS</h3>
-                            <p>HR SaaS with attendance, leave, payroll, chat, and task boards, fully automated with Selenium, Java, and TestNG.</p>
+                            <p>HR SaaS with attendance, leave, payroll, chat, and task boards, fully automated with
+                                Selenium, Java, and TestNG.</p>
                             <span class="tag">Production</span>
                             <span class="tag">Web</span>
                             <span class="tag">Automation</span>
@@ -487,7 +546,8 @@
                         </div>
                         <div class="project-content-v2">
                             <h3>Buy &amp; Go – Installment (BNPL) Mobile App</h3>
-                            <p>Consumer-finance app for buying iPhones and electronics in installments with only a national ID.</p>
+                            <p>Consumer-finance app for buying iPhones and electronics in installments with only a
+                                national ID.</p>
                             <span class="tag">Production</span>
                             <span class="tag">Android &amp; iOS</span>
                             <span class="tag">FinTech</span>
@@ -550,68 +610,6 @@
                         </div>
                     </div>
 
-                    <!-- Domain: E-Commerce -->
-                    <div class="project-card-v2 reveal" data-project="1">
-                        <div class="project-overlay">
-                            <i class="fas fa-shopping-cart"></i>
-                        </div>
-                        <div class="project-content-v2">
-                            <h3>Web E-Commerce Platforms</h3>
-                            <p>Full-cycle testing of shopping flows, checkout, and admin operations.</p>
-                            <span class="tag">Web</span>
-                        </div>
-                    </div>
-
-                    <!-- Domain: Mobile -->
-                    <div class="project-card-v2 reveal" data-project="2">
-                        <div class="project-overlay">
-                            <i class="fab fa-android"></i>
-                        </div>
-                        <div class="project-content-v2">
-                            <h3>Android &amp; iOS Applications</h3>
-                            <p>Functional, UI, and compatibility testing across Android and iOS devices and OS versions.</p>
-                            <span class="tag">Android</span>
-                            <span class="tag">iOS</span>
-                        </div>
-                    </div>
-
-                    
-                    <!-- Domain: FinTech -->
-                    <div class="project-card-v2 reveal" data-project="4">
-                        <div class="project-overlay">
-                            <i class="fas fa-credit-card"></i>
-                        </div>
-                        <div class="project-content-v2">
-                            <h3>FinTech &amp; Payment Systems</h3>
-                            <p>Accuracy and security validation for wallets, payments, installments, and repayments.</p>
-                            <span class="tag">FinTech</span>
-                        </div>
-                    </div>
-
-                    <!-- Domain: API -->
-                    <div class="project-card-v2 reveal" data-project="5">
-                        <div class="project-overlay">
-                            <i class="fas fa-server"></i>
-                        </div>
-                        <div class="project-content-v2">
-                            <h3>RESTful APIs &amp; Backend</h3>
-                            <p>Structured API testing covering payloads, status codes, authorization, and edge cases.</p>
-                            <span class="tag">API</span>
-                        </div>
-                    </div>
-
-                    <!-- Domain: Admin -->
-                    <div class="project-card-v2 reveal" data-project="6">
-                        <div class="project-overlay">
-                            <i class="fas fa-chart-line"></i>
-                        </div>
-                        <div class="project-content-v2">
-                            <h3>Admin &amp; Internal Systems</h3>
-                            <p>Testing management dashboards, reporting, and role-based access control.</p>
-                            <span class="tag">Admin</span>
-                        </div>
-                    </div>
-
                     <!-- Training: OrangeHRM -->
                     <div class="project-card-v2 reveal" data-project="7">
                         <div class="project-overlay">
@@ -619,7 +617,8 @@
                         </div>
                         <div class="project-content-v2">
                             <h3>Automation Testing – OrangeHRM</h3>
-                            <p>Selenium WebDriver, Java, TestNG, and Maven framework with POM, automating login, employee management, and form validation.</p>
+                            <p>Selenium WebDriver, Java, TestNG, and Maven framework with POM, automating login,
+                                employee management, and form validation.</p>
                             <span class="tag">Training Project</span>
                             <span class="tag">Selenium</span>
                             <span class="tag">Java</span>
@@ -636,19 +635,6 @@
                             <p>SQL-based validation of CRUD operations and customer, product, and order records.</p>
                             <span class="tag">Training Project</span>
                             <span class="tag">SQL</span>
-                        </div>
-                    </div>
-
-                    <!-- Training: JMeter -->
-                    <div class="project-card-v2 reveal" data-project="10">
-                        <div class="project-overlay">
-                            <i class="fas fa-tachometer-alt"></i>
-                        </div>
-                        <div class="project-content-v2">
-                            <h3>Performance Testing – Apache JMeter</h3>
-                            <p>Load testing with concurrent users, analyzing response times, throughput, and bottlenecks.</p>
-                            <span class="tag">Training Project</span>
-                            <span class="tag">JMeter</span>
                         </div>
                     </div>
                 </div>
@@ -695,7 +681,7 @@
     <footer class="footer-v2">
         <div class="container">
             <div class="footer-wrap">
-                <p>&copy; 2026 Yousef Onsy Aziz. Crafted with Quality in Mind.</p>
+                <p>&copy; <span id="current-year">2026</span> Yousef Onsy Aziz. Crafted with Quality in Mind.</p>
                 <div class="footer-links">
                     <a href="https://www.linkedin.com/in/yousef-onsy-qa/" target="_blank"
                         rel="noopener noreferrer">LinkedIn</a>
@@ -706,9 +692,9 @@
     </footer>
 
     <!-- Project Modals (Reused Container) -->
-    <div id="modal-container" class="modal-container-v2">
-        <div class="modal-content-v2">
-            <button class="close-modal-v2">&times;</button>
+    <div id="modal-container" class="modal-container-v2" role="dialog" aria-modal="true">
+        <div class="modal-content-v2" tabindex="-1">
+            <button class="close-modal-v2" aria-label="Close dialog">&times;</button>
             <div id="modal-body"></div>
         </div>
     </div>
@@ -716,4 +702,4 @@
     <script src="script.js"></script>
 </body>
 
-</html>
+</html>

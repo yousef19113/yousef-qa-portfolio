@@ -1,5 +1,9 @@
 document.addEventListener('DOMContentLoaded', () => {
 
+    // --- Footer Year ---
+    const yearEl = document.getElementById('current-year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
     // --- Theme Management ---
     const themeToggle = document.getElementById('theme-toggle');
     const themeIcon = themeToggle?.querySelector('i');
@@ -102,20 +106,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Active Nav Link ---
     const sections = document.querySelectorAll('section');
+    let navTicking = false;
     window.addEventListener('scroll', () => {
-        let current = '';
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            if (pageYOffset >= (sectionTop - 200)) {
-                current = section.getAttribute('id');
-            }
-        });
+        if (navTicking) return;
+        navTicking = true;
+        requestAnimationFrame(() => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
 
-        document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href').slice(1) === current) {
-                link.classList.add('active');
-            }
+            document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+            navTicking = false;
         });
     });
 
@@ -174,6 +184,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Project Modals Logic ---
     const projectData = {
+        '18': {
+            title: 'AI Agent Testing (Chat &amp; Voice)',
+            content: `
+                <ul>
+                    <li>QA for a bilingual (Arabic/English) AI assistant on a services-marketplace app: a text chat that turns a free-form request into structured data, and a real-time voice call mode.</li>
+                    <li><strong>Hallucination testing:</strong> checking the assistant's structured output (price, address, item details) only ever reflects what the user actually said, never invented or assumed data.</li>
+                    <li><strong>Acceptance-criteria validation:</strong> translating a written SRS of thousands of linked, versioned requirements into concrete, repeatable test cases, one rule at a time.</li>
+                    <li><strong>Language-switch testing:</strong> verifying the conversation's language changes correctly when the user switches mid-conversation, and stays correct across dialects.</li>
+                    <li><strong>Real-time conversation testing:</strong> live voice calls — transcript accuracy, response latency, and no repeated or dropped turns.</li>
+                    <li><strong>Reliability &amp; recovery testing:</strong> behavior when a call drops, a response times out, or the model returns a malformed/incomplete reply.</li>
+                    <li>Paired with a Swagger-contract API test suite (Postman/Newman, happy/negative/edge/security cases per user role) and a structured defect-tracking process.</li>
+                </ul>
+                <p style="margin-top: 16px;">I also wrote this product's SRS from its raw requirements.</p>
+                <a class="btn btn-outline" style="margin-top: 10px;" href="assets/srs/Sanad_SRS_Summary.pdf" target="_blank" rel="noopener noreferrer">
+                    <i class="fas fa-file-pdf"></i> View Sample SRS (PDF)
+                </a>
+            `
+        },
         '11': {
             title: 'Petrolife – Fuel Services Management Platform',
             content: `
@@ -242,67 +270,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 </ul>
             `
         },
-        '1': {
-            title: 'Web E-Commerce Platforms',
-            content: `
-                <ul>
-                    <li>Full-cycle functional testing for core shopping flows (catalog, cart, checkout).</li>
-                    <li>Validation of admin panels for inventory and order management.</li>
-                    <li>Cross-browser compatibility testing (Chrome, Firefox, Safari, Edge).</li>
-                    <li>Responsive design testing across desktop and tablet viewpoints.</li>
-                    <li>Regression testing for payment gateway integrations.</li>
-                </ul>
-            `
-        },
-        '2': {
-            title: 'Android &amp; iOS Applications',
-            content: `
-                <ul>
-                    <li>Extensive testing on diverse Android device ecosystems (Samsung, Pixel, Xiaomi).</li>
-                    <li>Validation of app performance, battery consumption, and resource usage.</li>
-                    <li>Testing of native features like push notifications, GPS, and camera integration.</li>
-                    <li>UI/UX validation against Material Design and Apple Human Interface Guidelines.</li>
-                    <li>Platform-specific testing on iPhone and iPad models.</li>
-                    <li>Compatibility testing across multiple Android OS versions.</li>
-                </ul>
-            `
-        },
-        '4': {
-            title: 'FinTech & Payment Systems',
-            content: `
-                <ul>
-                    <li>Security and vulnerability testing for sensitive financial data.</li>
-                    <li>Transaction and wallet balance accuracy validation across payment methods.</li>
-                    <li>Validation of business rules for installments, credit limits, and repayments.</li>
-                    <li>End-to-end testing of refund and dispute management workflows.</li>
-                    <li>Load testing for high-traffic transaction periods.</li>
-                </ul>
-            `
-        },
-        '5': {
-            title: 'RESTful APIs & Backend Services',
-            content: `
-                <ul>
-                    <li>Structured API testing using Postman for endpoint validation.</li>
-                    <li>Validation of request/response payloads, status codes, and headers.</li>
-                    <li>Integrity testing for database interactions and data consistency.</li>
-                    <li>Security testing for authentication and authorization (token-based access, OWASP API Top 10).</li>
-                    <li>Performance benchmarking for API response times.</li>
-                </ul>
-            `
-        },
-        '6': {
-            title: 'Admin Dashboards & Internal Systems',
-            content: `
-                <ul>
-                    <li>Comprehensive testing of role-based access control (RBAC).</li>
-                    <li>Validation of complex data filtering and reporting functionalities.</li>
-                    <li>UI testing for management interfaces and internal tools.</li>
-                    <li>Workflow testing for user management and system configuration.</li>
-                    <li>Usability testing for internal operations staff.</li>
-                </ul>
-            `
-        },
         '7': {
             title: 'Automation Testing – OrangeHRM',
             content: `
@@ -322,31 +289,37 @@ document.addEventListener('DOMContentLoaded', () => {
                     <li>Cross-checked UI actions with database state to identify data-layer issues early.</li>
                 </ul>
             `
-        },
-        '10': {
-            title: 'Performance Testing – Apache JMeter',
-            content: `
-                <ul>
-                    <li>Performed load and performance testing using Apache JMeter under concurrent user traffic.</li>
-                    <li>Analyzed response times, throughput, and stability metrics across test runs.</li>
-                    <li>Identified performance bottlenecks and provided actionable optimization feedback.</li>
-                </ul>
-            `
         }
     };
 
     const modalContainer = document.getElementById('modal-container');
     const modalBody = document.getElementById('modal-body');
     const closeModal = document.querySelector('.close-modal-v2');
+    let lastFocusedEl = null;
+
+    function openModal(html, triggerEl) {
+        if (!modalContainer || !modalBody) return;
+        modalBody.innerHTML = html;
+        lastFocusedEl = triggerEl || document.activeElement;
+        modalContainer.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        document.querySelector('.modal-content-v2')?.focus();
+    }
+
+    function closeModalFn() {
+        if (!modalContainer) return;
+        modalContainer.style.display = 'none';
+        document.body.style.overflow = 'auto';
+        lastFocusedEl?.focus();
+    }
 
     // --- Sample Bug Report Modal Trigger ---
     const openBugBtn = document.getElementById('open-bug-sample-btn');
-    openBugBtn?.addEventListener('click', () => {
-        if (!modalContainer || !modalBody) return;
-        modalBody.innerHTML = `
+    openBugBtn?.addEventListener('click', (e) => {
+        openModal(`
             <div class="jira-bug-sample">
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
-                    <span style="background: rgba(225, 29, 72, 0.15); color: #e11d48; font-weight: 700; padding: 4px 12px; border-radius: 6px; font-size: 0.85rem;">
+                    <span style="background: rgba(var(--danger-rgb), 0.15); color: var(--danger); font-weight: 700; padding: 4px 12px; border-radius: 6px; font-size: 0.85rem;">
                         <i class="fas fa-exclamation-triangle"></i> JIRA ISSUE: BUG-1042
                     </span>
                     <span style="background: var(--primary-light); color: var(--primary); font-weight: 600; padding: 4px 12px; border-radius: 6px; font-size: 0.85rem;">
@@ -365,7 +338,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
 
                 <h4 style="color: var(--primary); margin-bottom: 8px;"><i class="fas fa-align-left"></i> Bug Description:</h4>
-                <p style="font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary); margin-bottom: 20px; background: rgba(59, 130, 246, 0.05); padding: 12px 16px; border-radius: 8px; border-left: 3px solid var(--primary);">
+                <p style="font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary); margin-bottom: 20px; background: rgba(var(--primary-rgb), 0.05); padding: 12px 16px; border-radius: 8px; border-left: 3px solid var(--primary);">
                     During checkout flow testing for multi-item orders, applying promo code <code>SUMMER50</code> triggers an unhandled <code>NullPointerException</code> in the backend discount calculator service. The UI enters an infinite loading state without presenting an error alert to the user, completely blocking purchase completion.
                 </p>
 
@@ -378,53 +351,130 @@ document.addEventListener('DOMContentLoaded', () => {
                 </ol>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
-                    <div style="background: rgba(225, 29, 72, 0.08); padding: 14px; border-radius: 8px; border-left: 4px solid #e11d48;">
-                        <strong style="color: #e11d48; display: block; margin-bottom: 4px;">Expected Result:</strong>
+                    <div style="background: rgba(var(--danger-rgb), 0.08); padding: 14px; border-radius: 8px; border-left: 4px solid var(--danger);">
+                        <strong style="color: var(--danger); display: block; margin-bottom: 4px;">Expected Result:</strong>
                         <span style="font-size: 0.86rem; color: var(--text-secondary);">API returns 200 OK with updated cart total and discount breakdown.</span>
                     </div>
-                    <div style="background: rgba(16, 185, 129, 0.08); padding: 14px; border-radius: 8px; border-left: 4px solid #10b981;">
-                        <strong style="color: #10b981; display: block; margin-bottom: 4px;">Actual Result:</strong>
+                    <div style="background: rgba(var(--accent-rgb), 0.08); padding: 14px; border-radius: 8px; border-left: 4px solid var(--accent);">
+                        <strong style="color: var(--accent); display: block; margin-bottom: 4px;">Actual Result:</strong>
                         <span style="font-size: 0.86rem; color: var(--text-secondary);">API returns HTTP 500 error payload; cart freezes without user feedback.</span>
                     </div>
                 </div>
 
                 <h4 style="color: var(--primary); margin-bottom: 8px;">Attachment &amp; Payload Logs:</h4>
-                <div style="background: #0f172a; color: #38bdf8; padding: 12px 16px; border-radius: 8px; font-family: monospace; font-size: 0.82rem; line-height: 1.5; overflow-x: auto;">
+                <div style="background: var(--bg-dark); color: #5fd4d6; padding: 12px 16px; border-radius: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 0.82rem; line-height: 1.5; overflow-x: auto;">
                     POST /api/v2/cart/apply-coupon -> { "coupon": "SUMMER50" } <br>
                     Response: { "status": 500, "error": "NullPointerInCouponDiscountCalculator.java:42" }
                 </div>
             </div>
-        `;
-        modalContainer.style.display = 'flex';
-        document.body.style.overflow = 'hidden';
+        `, e.currentTarget);
     });
 
+    // --- Sample Test Cases Modal Trigger ---
+    const openTestCasesBtn = document.getElementById('open-testcases-sample-btn');
+    openTestCasesBtn?.addEventListener('click', (e) => {
+        openModal(`
+            <h2 style="margin-bottom: 12px; color: var(--primary);">Sample Mobile Test Suites — Petrolife</h2>
+            <p style="line-height: 1.6; color: var(--text-secondary); margin-bottom: 20px;">
+                Real QA test suites I wrote for Petrolife's three mobile apps (Driver, Person, Worker), covering every
+                screen plus the API each app uses. Each case has a Test Case ID, Priority, Preconditions, Test Data,
+                Steps, Expected Result, separate Android/iOS status, Test Type, and Automation feasibility.
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <a class="btn btn-outline" style="justify-content: flex-start;" href="assets/test-cases/Petrolife_Driver_Mobile_Test_Cases.xlsx" download>
+                    <i class="fas fa-file-excel"></i> Driver App Test Cases (.xlsx)
+                </a>
+                <a class="btn btn-outline" style="justify-content: flex-start;" href="assets/test-cases/Petrolife_Person_Mobile_Test_Cases.xlsx" download>
+                    <i class="fas fa-file-excel"></i> Person App Test Cases (.xlsx)
+                </a>
+                <a class="btn btn-outline" style="justify-content: flex-start;" href="assets/test-cases/Petrolife_Worker_Mobile_Test_Cases.xlsx" download>
+                    <i class="fas fa-file-excel"></i> Worker App Test Cases (.xlsx)
+                </a>
+            </div>
+        `, e.currentTarget);
+    });
+
+    // --- Project Cards: click + keyboard activation ---
     document.querySelectorAll('.project-card-v2').forEach(card => {
-        card.addEventListener('click', () => {
+        const title = card.querySelector('h3')?.textContent.trim() || 'project';
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `View details: ${title}`);
+
+        function openProject(e) {
             const projectId = card.getAttribute('data-project');
             const data = projectData[projectId];
-
             if (data) {
-                modalBody.innerHTML = `
+                openModal(`
                     <h2 style="margin-bottom: 20px; color: var(--primary);">${data.title}</h2>
                     <div style="line-height: 1.6; color: var(--text-primary);">${data.content}</div>
-                `;
-                modalContainer.style.display = 'flex';
-                document.body.style.overflow = 'hidden'; // Prevent scroll
+                `, e.currentTarget);
+            }
+        }
+
+        card.addEventListener('click', openProject);
+        card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openProject(e);
             }
         });
     });
 
-    closeModal?.addEventListener('click', () => {
-        modalContainer.style.display = 'none';
-        document.body.style.overflow = 'auto'; // Re-enable scroll
+    // --- Certifications: click opens what the credential covers ---
+    const certData = {
+        'depi-testing': 'Government-backed national training program (Digital Egypt Pioneers Initiative). Covered manual testing fundamentals, test case design, and defect lifecycle management.',
+        'depi-java': 'DEPI track covering core Java syntax, OOP principles, and collections — the language foundation behind the Selenium/TestNG automation framework used in production projects.',
+        'istqb': 'Internationally recognized certification (ISTQB CTFL) covering fundamental testing concepts, test design techniques, and test management across the SDLC.',
+        'selenium-udemy': 'Hands-on course on building Selenium WebDriver automation frameworks with Java, TestNG, and the Page Object Model.',
+        'testing-udemy': 'Covered manual testing fundamentals: test case writing, bug reporting, and QA processes in Agile teams.',
+        'manual-testing': "Mahara-Tech (Egypt's ITIDA-backed learning platform). Covered black-box testing techniques and manual test execution.",
+        'database': 'Mahara-Tech track covering relational database concepts and SQL fundamentals used for backend/database validation.'
+    };
+
+    document.querySelectorAll('.cert-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const key = btn.getAttribute('data-cert');
+            const desc = certData[key];
+            const title = btn.querySelector('strong')?.textContent.trim() || btn.textContent.trim();
+            if (desc) {
+                openModal(`
+                    <h2 style="margin-bottom: 16px; color: var(--primary);">${title}</h2>
+                    <p style="line-height: 1.6; color: var(--text-secondary);">${desc}</p>
+                `, e.currentTarget);
+            }
+        });
     });
 
-    window.addEventListener('click', (e) => {
-        if (e.target === modalContainer) {
-            modalContainer.style.display = 'none';
-            document.body.style.overflow = 'auto';
+    // --- Stat Cards: click/keyboard navigates to the related section ---
+    document.querySelectorAll('.stat-card').forEach(card => {
+        const label = card.querySelector('p')?.textContent.trim() || 'section';
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `Go to ${label}`);
+
+        function goToTarget() {
+            const target = document.querySelector(card.getAttribute('data-goto'));
+            target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
+
+        card.addEventListener('click', goToTarget);
+        card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                goToTarget();
+            }
+        });
+    });
+
+    closeModal?.addEventListener('click', closeModalFn);
+
+    window.addEventListener('click', (e) => {
+        if (e.target === modalContainer) closeModalFn();
+    });
+
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modalContainer?.style.display === 'flex') closeModalFn();
     });
 
     function showStatus(message, type) {

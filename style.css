@@ -284,6 +284,22 @@ ul {
     transform: translateY(-1px);
 }
 
+/* Visible keyboard focus for every custom interactive element */
+.project-card-v2:focus-visible,
+.stat-card:focus-visible,
+.skill-pill:focus-visible,
+.cert-btn:focus-visible,
+.icon-btn:focus-visible,
+.btn:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.modal-content-v2:focus-visible {
+    outline: none;
+}
+
 /* Hero V2 */
 .hero-v2 {
     min-height: 100vh;
@@ -371,6 +387,25 @@ ul {
     box-shadow: 0 20px 25px -5px rgba(var(--primary-rgb), 0.4);
 }
 
+.btn-outline {
+    background: transparent;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+}
+
+.btn-outline:hover {
+    background: var(--accent);
+    color: #fff;
+    transform: translateY(-4px) scale(1.01);
+}
+
+.showcase-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex-shrink: 0;
+}
+
 .social-pills {
     display: flex;
     gap: 15px;
@@ -448,16 +483,6 @@ ul {
     margin-bottom: 60px;
 }
 
-.sub-title {
-    color: var(--primary);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    font-size: 0.9rem;
-    display: block;
-    margin-bottom: 10px;
-}
-
 .title {
     font-size: 3rem;
 }
@@ -477,39 +502,19 @@ ul {
     margin-top: 40px;
 }
 
+/* Not a click target: no lift/shadow theatrics, just a quiet border highlight on inspection */
 .pillar-card {
     background: var(--bg-card);
     border: 1px solid var(--border-color);
+    border-left: 2px solid transparent;
     border-radius: var(--radius-md);
     padding: 36px 28px;
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    transition: border-color 0.3s ease;
     position: relative;
-    overflow: hidden;
-}
-
-.pillar-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 4px;
-    background: linear-gradient(90deg, var(--primary), var(--accent));
-    opacity: 0;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.4s ease, opacity 0.3s ease;
 }
 
 .pillar-card:hover {
-    transform: translateY(-10px) scale(1.02);
-    border-color: var(--primary);
-    box-shadow: 0 22px 45px -15px rgba(var(--primary-rgb), 0.28);
-}
-
-.pillar-card:hover::before {
-    opacity: 1;
-    transform: scaleX(1);
+    border-left-color: var(--primary);
 }
 
 .pillar-icon {
@@ -523,7 +528,7 @@ ul {
     justify-content: center;
     font-size: 1.65rem;
     margin-bottom: 24px;
-    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease, color 0.3s ease;
+    transition: color 0.3s ease;
 }
 
 [data-theme="dark"] .pillar-icon {
@@ -531,10 +536,7 @@ ul {
 }
 
 .pillar-card:hover .pillar-icon {
-    transform: scale(1.14) rotate(8deg);
-    background: var(--primary);
-    color: #ffffff;
-    box-shadow: 0 10px 20px -5px rgba(var(--primary-rgb), 0.4);
+    color: var(--accent);
 }
 
 .pillar-card h3 {
@@ -561,40 +563,19 @@ ul {
     margin-bottom: 50px;
 }
 
+/* A real sequence: a persistent left rule reinforces step order instead of a hover-only reveal */
 .workflow-step {
     background: var(--bg-card);
     border: 1px solid var(--border-color);
+    border-left: 2px solid rgba(var(--primary-rgb), 0.4);
     border-radius: var(--radius-md);
     padding: 32px 24px;
     position: relative;
-    overflow: hidden;
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
-}
-
-.workflow-step::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 15%;
-    height: 70%;
-    width: 4px;
-    background: linear-gradient(to bottom, var(--primary), var(--accent));
-    border-radius: 4px;
-    opacity: 0;
-    transform: scaleY(0);
-    transform-origin: center;
-    transition: transform 0.35s ease, opacity 0.35s ease;
+    transition: border-left-color 0.3s ease;
 }
 
 .workflow-step:hover {
-    transform: translateY(-8px) scale(1.02);
-    border-color: var(--primary);
-    box-shadow: 0 18px 36px -12px rgba(var(--primary-rgb), 0.22);
-}
-
-.workflow-step:hover::before {
-    opacity: 1;
-    transform: scaleY(1);
+    border-left-color: var(--primary);
 }
 
 .step-num {
@@ -604,12 +585,6 @@ ul {
     color: var(--primary);
     opacity: 0.85;
     margin-bottom: 14px;
-    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease;
-}
-
-.workflow-step:hover .step-num {
-    transform: scale(1.15) translateX(4px);
-    color: var(--accent);
 }
 
 .step-body h4 {
@@ -765,43 +740,22 @@ ul {
     max-width: 900px;
 }
 
+/* A log, not a clickable card: a persistent left rule, no lift */
 .timeline-box {
     display: grid;
     grid-template-columns: 200px 1fr;
     gap: 40px;
     background: var(--bg-card);
     padding: 40px;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-sm);
     border: 1px solid var(--border-color);
+    border-left: 2px solid rgba(var(--primary-rgb), 0.4);
     position: relative;
-    box-shadow: var(--shadow-md);
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
-    overflow: hidden;
-}
-
-.timeline-box::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 4px;
-    height: 100%;
-    background: linear-gradient(to bottom, var(--primary), var(--accent));
-    opacity: 0;
-    transform: scaleY(0);
-    transform-origin: top;
-    transition: transform 0.4s ease, opacity 0.3s ease;
+    transition: border-left-color 0.3s ease;
 }
 
 .timeline-box:hover {
-    transform: translateY(-8px) scale(1.01);
-    border-color: var(--primary);
-    box-shadow: 0 22px 45px -15px rgba(var(--primary-rgb), 0.25);
-}
-
-.timeline-box:hover::before {
-    opacity: 1;
-    transform: scaleY(1);
+    border-left-color: var(--primary);
 }
 
 .time-mark {
@@ -842,10 +796,11 @@ ul {
 }
 
 .task-list li::before {
-    content: '→';
+    content: '✓';
     position: absolute;
     left: 0;
-    color: var(--primary);
+    color: var(--accent);
+    font-weight: 600;
 }
 
 /* Skills Wrapper */
@@ -855,40 +810,19 @@ ul {
     gap: 30px;
 }
 
+/* Just a grouping panel, not itself clickable: no lift, a quiet top rule on inspection */
 .skill-category {
     background: var(--bg-card);
     padding: 40px;
     border-radius: var(--radius-md);
     border: 1px solid var(--border-color);
-    box-shadow: var(--shadow-md);
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    border-top: 2px solid transparent;
+    transition: border-top-color 0.3s ease;
     position: relative;
-    overflow: hidden;
-}
-
-.skill-category::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 4px;
-    background: linear-gradient(90deg, var(--primary), var(--accent));
-    opacity: 0;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.4s ease, opacity 0.3s ease;
 }
 
 .skill-category:hover {
-    transform: translateY(-9px) scale(1.02);
-    border-color: var(--primary);
-    box-shadow: 0 22px 45px -15px rgba(var(--primary-rgb), 0.28);
-}
-
-.skill-category:hover::before {
-    opacity: 1;
-    transform: scaleX(1);
+    border-top-color: var(--primary);
 }
 
 .cat-header {
@@ -902,11 +836,10 @@ ul {
 }
 
 .cat-header i {
-    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease;
+    transition: color 0.3s ease;
 }
 
 .skill-category:hover .cat-header i {
-    transform: scale(1.25) rotate(12deg);
     color: var(--accent);
 }
 
@@ -963,44 +896,14 @@ ul {
     gap: 40px;
 }
 
+/* Containers, not click targets: the certs inside are the real interactive element */
 .edu-card,
 .cert-card {
     background: var(--bg-card);
     padding: 40px;
     border-radius: var(--radius-md);
     border: 1px solid var(--border-color);
-    box-shadow: var(--shadow-md);
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
     position: relative;
-    overflow: hidden;
-}
-
-.edu-card::before,
-.cert-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 4px;
-    background: linear-gradient(90deg, var(--primary), var(--accent));
-    opacity: 0;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.4s ease, opacity 0.3s ease;
-}
-
-.edu-card:hover,
-.cert-card:hover {
-    transform: translateY(-9px) scale(1.02);
-    border-color: var(--primary);
-    box-shadow: 0 22px 45px -15px rgba(var(--primary-rgb), 0.28);
-}
-
-.edu-card:hover::before,
-.cert-card:hover::before {
-    opacity: 1;
-    transform: scaleX(1);
 }
 
 .edu-icon,
@@ -1008,13 +911,6 @@ ul {
     font-size: 2.5rem;
     color: var(--primary);
     margin-bottom: 20px;
-    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease;
-}
-
-.edu-card:hover .edu-icon,
-.cert-card:hover .cert-header i {
-    transform: scale(1.2) rotate(10deg);
-    color: var(--accent);
 }
 
 .edu-content h3 {
